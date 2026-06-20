@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #1A1014;
+  --color-pink: #FF2D7B;
+  --color-yellow: #FFE600;
+  --color-blue: #3B4EFF;
+  --color-off-white: #FFF8FC;
+  --color-mid: #7A6870;
+  --font-heading: var(--font-mplus);
+  --font-body: var(--font-noto);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* === Newtro Cards === */
+.card-neo {
+  border: 2.5px solid #1A1014;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 7px 7px 0 #FF2D7B;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.card-neo-yellow {
+  border: 2.5px solid #1A1014;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 7px 7px 0 #FFE600;
 }
+
+.card-neo-blue {
+  border: 2.5px solid #1A1014;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 7px 7px 0 #3B4EFF;
+}
+
+.card-flat {
+  border: 2.5px solid #1A1014;
+  border-radius: 6px;
+  background: white;
+}
+
+.card-fill-yellow {
+  border: 2.5px solid #1A1014;
+  border-radius: 6px;
+  background: #FFE600;
+  box-shadow: 7px 7px 0 #FF2D7B;
+}
+
+.card-fill-pink {
+  border: 2.5px solid #1A1014;
+  border-radius: 6px;
+  background: #FF2D7B;
+  box-shadow: 7px 7px 0 #1A1014;
+}
+
+/* === Buttons === */
+.btn-pink {
+  background: #FF2D7B;
+  color: white;
+  border: 2.5px solid #1A1014;
+  box-shadow: 5px 5px 0 #1A1014;
+  transition: all 0.08s ease;
+  cursor: pointer;
+}
+.btn-pink:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #1A1014;
+}
+.btn-pink:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+.btn-pink:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 5px 5px 0 #1A1014;
+}
+
+.btn-yellow {
+  background: #FFE600;
+  color: #1A1014;
+  border: 2.5px solid #1A1014;
+  box-shadow: 5px 5px 0 #FF2D7B;
+  transition: all 0.08s ease;
+  cursor: pointer;
+}
+.btn-yellow:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #FF2D7B;
+}
+.btn-yellow:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+
+.btn-dark {
+  background: #1A1014;
+  color: white;
+  border: 2.5px solid #1A1014;
+  box-shadow: 5px 5px 0 #FF2D7B;
+  transition: all 0.08s ease;
+  cursor: pointer;
+}
+.btn-dark:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #FF2D7B;
+}
+.btn-dark:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: white;
+  color: #1A1014;
+  border: 2.5px solid #1A1014;
+  box-shadow: 5px 5px 0 #1A1014;
+  transition: all 0.08s ease;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #1A1014;
+}
+.btn-outline:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+
+/* === Labels === */
+.label-eng {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FF2D7B;
+  font-family: var(--font-mplus), sans-serif;
+  font-weight: 700;
+}
+
+/* === Animations === */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.float { animation: float 3s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 8s linear infinite; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  background-image: radial-gradient(circle, #FFE600 2px, transparent 2px);
+  background-size: 20px 20px;
+  color: #1A1014;
 }
